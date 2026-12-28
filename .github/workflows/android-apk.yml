@@ -3,8 +3,6 @@ name: Build Nusantara Android APK
 on:
   push:
     branches: [main]
-  create:
-    branches: [ci-build]
   workflow_dispatch:
 
 permissions:
@@ -27,9 +25,10 @@ jobs:
       - name: Unpack complete project source
         shell: bash
         run: |
-          test -s nusantara_source.zip
-          unzip -oq nusantara_source.zip -d .
-          rm -f nusantara_source.zip debug.keystore
+          set -euo pipefail
+          test -s nusantara_hp.zip
+          unzip -oq nusantara_hp.zip -d .
+          rm -f nusantara_hp.zip debug.keystore
           echo "Files extracted: $(find . -type f | wc -l)"
           test -f project.godot
           test -f main.tscn
@@ -57,7 +56,6 @@ jobs:
           unzip -oq "$RUNNER_TEMP/godot.zip" -d "$RUNNER_TEMP/godot"
           GODOT_BIN="$RUNNER_TEMP/godot/Godot_v4.4.1-stable_linux.x86_64"
           chmod +x "$GODOT_BIN"
-          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
           echo "GODOT_BIN=$GODOT_BIN" >> "$GITHUB_ENV"
           curl -fL --retry 3 "https://github.com/godotengine/godot/releases/download/4.4.1-stable/Godot_v4.4.1-stable_export_templates.tpz" -o "$RUNNER_TEMP/templates.tpz"
           unzip -oq "$RUNNER_TEMP/templates.tpz" -d "$RUNNER_TEMP/godot-templates"
@@ -65,7 +63,6 @@ jobs:
           mkdir -p "$TEMPLATE_DIR"
           cp -a "$RUNNER_TEMP/godot-templates/templates/." "$TEMPLATE_DIR/"
           test -s "$TEMPLATE_DIR/android_debug.apk"
-          test -s "$TEMPLATE_DIR/android_release.apk"
 
       - name: Configure Android export signing
         shell: bash
@@ -77,8 +74,6 @@ jobs:
             echo "GODOT_ANDROID_KEYSTORE_DEBUG_PATH=$HOME/.android/debug.keystore"
             echo "GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey"
             echo "GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android"
-            echo "ANDROID_HOME=$ANDROID_HOME"
-            echo "ANDROID_SDK_ROOT=$ANDROID_HOME"
           } >> "$GITHUB_ENV"
 
       - name: Run static checks and game tests
