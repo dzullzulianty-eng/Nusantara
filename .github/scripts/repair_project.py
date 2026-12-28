@@ -47,7 +47,7 @@ fi
 rm -f "$log"
 
 if [ "$#" -eq 0 ]; then
-    set -- $(find tests -maxdepth 1 -name 'test_*.gd' -print | sort | sed 's#tests/test_\(.*\)\.gd#\1#')
+    set -- $(find tests -maxdepth 1 -type f -name 'test_*.gd' -print | sort | sed 's#^tests/test_##; s#\.gd$##')
 fi
 fails=""
 for t in "$@"; do
