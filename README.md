@@ -1,34 +1,42 @@
 # Nusantara: Zaman Kerajaan
 
-Game strategi real-time bertema kerajaan Nusantara untuk Android, dibuat dengan Godot 4.4.1.
+RTS bertema kerajaan Nusantara untuk Android. Buka folder ini di Godot 4.4, tekan F5.
+Geser: 1 jari/drag. Zoom: cubit/scroll.
 
-## Status source dan build
+## Mode
+Tutorial, Kampanye (4 skenario rekaan), Pertempuran Bebas, Survival Zombie, Bertahan, Pembangunan.
+Permainan bisa disimpan dari menu Jeda (otomatis juga saat aplikasi ditinggalkan), lalu dilanjutkan dari menu utama.
 
-Repository ini sudah memiliki workflow build, tetapi arsip proyek lengkap belum masuk ke root repository. File ZIP yang rusak dari percobaan sebelumnya sudah dibuang.
+## Cara bermain singkat
+- Ketuk penduduk, lalu pilih peran atau ketuk pohon/batu/emas/sawah/proyek.
+- Bangun Rumah memakai 8 lahan desa, lalu tanah kosong di sekitarnya.
+- Bangunan: pilih, ketuk tanah, Putar, Bangun.
+- Ketuk Barak/Balai/Benteng/Pelabuhan untuk merekrut.
+- Balai membuka Teknologi dan Naik Zaman.
 
-Paket proyek yang sudah diaudit perlu diunggah dengan nama **nusantara_hp.zip**:
+## Struktur
+| Lokasi | Isi |
+|---|---|
+| scripts/data.gd | **Angka keseimbangan**: unit, Pahlawan, bangunan, gelombang, AI, biaya |
+| scripts/factions.gd | Bonus kerajaan, tokoh, teknologi |
+| scripts/economy, military, ai | Ekonomi dan pembangunan, pasukan, musuh |
+| scripts/world, ui | Peta dan Survival, antarmuka |
+| scripts/save.gd | Simpan/muat |
+| tests, tools | Uji otomatis, pembuat aset, pemeriksaan |
 
-1. Buka tab **Code**.
-2. Pilih **Add file → Upload files**.
-3. Pilih arsip nusantara_hp.zip, lalu commit ke branch main.
-4. Upload ZIP ke root repository, jangan diekstrak terlebih dahulu.
+## Uji
+`GODOT=/path/godot tools/uji.sh` (semua) atau `tools/uji.sh survival pahlawan`.
+Uji baru: turunkan dari `tests/base.gd`.
+`python3 tools/audit.py` memeriksa keseimbangan bonus kerajaan.
 
-Setelah ZIP masuk, GitHub Actions akan mengekstrak file, menjalankan pemeriksaan aset dan skrip, menjalankan 16 tes Godot, mengekspor APK debug, lalu menyimpan source hasil ekstraksi ke repository.
+## Build
+- APK debug: `GODOT=/path/godot ./build_apk.sh`
+- AAB rilis: buat kunci sekali saja,
 
-## Mengunduh APK
+      keytool -genkeypair -v -keystore ~/nusantara-rilis.keystore -alias nusantara -keyalg RSA -keysize 2048 -validity 10000
 
-Buka tab **Actions**, pilih **Build Nusantara Android APK**, lalu buka run terbaru. Unduh artefak **Nusantara-Android-APK** hanya saat status run **success**.
+  Cadangkan file dan kata sandinya di tempat aman, di luar proyek. Kata sandi kunci harus sama dengan kata sandi keystore.
+  Lalu isi `GODOT_ANDROID_KEYSTORE_RELEASE_PATH`, `_USER`, `_PASSWORD` dan jalankan `./build_rilis.sh`.
+  Naikkan `version/code` di export_presets.cfg untuk tiap unggahan.
 
-APK belum tersedia sampai proses tersebut selesai dengan sukses.
-
-## Pemeriksaan lokal
-
-Dari folder proyek Godot:
-
-```sh
-python3 tools/check.py
-python3 tools/audit.py
-GODOT=/path/ke/godot tools/uji.sh
-```
-
-Gunakan Godot 4.4.1 dan Android export templates untuk membangun APK secara lokal. Baca LAPORAN_AUDIT.md dan LISENSI_ASET.md di source ZIP sebelum distribusi publik.
+Lisensi aset: lihat LISENSI_ASET.md. Catatan sejarah: periode bersifat perkiraan; nama unit selain Bhayangkara dan efek teknologi adalah rekaan gameplay.

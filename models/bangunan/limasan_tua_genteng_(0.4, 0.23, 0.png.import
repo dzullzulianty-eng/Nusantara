@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://lj3honbggnby"
+path="res://.godot/imported/limasan_tua_genteng_(0.4, 0.23, 0.png-4294ade8881e2123663e5b50c8560157.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "f12c2142213f2f970de041bda1698b62"
+}
+
+[deps]
+
+source_file="res://models/bangunan/limasan_tua_genteng_(0.4, 0.23, 0.png"
+dest_files=["res://.godot/imported/limasan_tua_genteng_(0.4, 0.23, 0.png-4294ade8881e2123663e5b50c8560157.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

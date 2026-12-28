@@ -1,0 +1,17 @@
+# Godot generated files
+.godot/
+build/
+android/
+
+# Signing credentials (never commit)
+*.keystore
+*.jks
+debug.keystore
+
+# Python build/check caches
+__pycache__/
+*.py[cod]
+
+# OS/editor files
+.DS_Store
+Thumbs.db
