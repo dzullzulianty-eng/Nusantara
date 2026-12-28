@@ -129,27 +129,26 @@ Thumbs.db
 # Fix the Godot parser error: economy.gd used Arch.urut although Arch did not define it.
 const_path = root / "scripts/economy/arch.gd"
 const_source = const_path.read_text(encoding="utf-8")
-anchor = "static var jauh := false # diatur camera_rig sesuai zoom\\n"
+anchor = "static var jauh := false # diatur camera_rig sesuai zoom"
 if "static var urut" not in const_source:
     if anchor not in const_source:
         raise SystemExit("Lokasi deklarasi counter Arch tidak ditemukan")
-    const_source = const_source.replace(anchor, anchor + "static var urut := 0 # indeks variasi rumah desa\\n", 1)
+    const_source = const_source.replace(anchor, anchor + chr(10) + "static var urut := 0 # indeks variasi rumah desa", 1)
     const_path.write_text(const_source, encoding="utf-8")
 
 economy_path = root / "scripts/economy/economy.gd"
-economy_source = economy_path.read_text(encoding="utf-8")
-setup_anchor = 'func setup(map, ter, items: Array) -> void:\\n\\tvar surv: bool = preload("res://scripts/session.gd").mode == "survival"\\n'
-if "Arch.urut = 0" not in economy_source:
-    if setup_anchor not in economy_source:
-        raise SystemExit("Lokasi reset counter pada economy.gd tidak ditemukan")
-    economy_source = economy_source.replace(setup_anchor, setup_anchor.replace("\\tvar surv", "\\tArch.urut = 0\\n\\tvar surv"), 1)
-house_old = '\\tvar h := Arch.make("rumah", 3, 3)\\n\\tArch.urut += 1\\n'
-house_new = '\\tvar h := Arch.make("rumah", 3, 3, side, Arch.urut)\\n\\tArch.urut += 1\\n'
-if house_old in economy_source:
-    economy_source = economy_source.replace(house_old, house_new, 1)
-elif house_new not in economy_source:
-    raise SystemExit("Pemanggilan Arch.make rumah tidak cocok")
-economy_path.write_text(economy_source, encoding="utf-8")
+economy_lines = economy_path.read_text(encoding="utf-8").splitlines()
+if not any(line.strip() == "Arch.urut = 0" for line in economy_lines):
+    setup_index = next((i for i, line in enumerate(economy_lines) if line.strip() == "func setup(map, ter, items: Array) -> void:"), -1)
+    if setup_index < 0:
+        raise SystemExit("Lokasi setup ekonomi tidak ditemukan")
+    economy_lines.insert(setup_index + 1, "\tArch.urut = 0")
+house_index = next((i for i, line in enumerate(economy_lines) if 'Arch.make("rumah", 3, 3)' in line), -1)
+if house_index >= 0:
+    economy_lines[house_index] = economy_lines[house_index].replace('Arch.make("rumah", 3, 3)', 'Arch.make("rumah", 3, 3, side, Arch.urut)', 1)
+elif not any('Arch.make("rumah", 3, 3, side, Arch.urut)' in line for line in economy_lines):
+    raise SystemExit("Pemanggilan Arch.make rumah tidak ditemukan")
+economy_path.write_text(chr(10).join(economy_lines) + chr(10), encoding="utf-8")
 
 # Keep this one-use helper out of the final project/export.
 self_path = Path(__file__).resolve()
