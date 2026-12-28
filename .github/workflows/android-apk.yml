@@ -6,6 +6,7 @@ on:
     paths:
       - "nusantara_hp.zip"
       - ".ci-trigger"
+      - ".github/**"
       - "project.godot"
       - "export_presets.cfg"
       - "main.tscn"
@@ -27,7 +28,7 @@ permissions:
 
 concurrency:
   group: nusantara-android-apk
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -46,6 +47,7 @@ jobs:
           test -s nusantara_hp.zip
           unzip -oq nusantara_hp.zip -d .
           rm -f .ci-trigger
+          python3 .github/scripts/repair_project.py
           rm -f nusantara_hp.zip
           find . -type f \( -name '*.keystore' -o -name '*.jks' \) -delete
           test -f project.godot
