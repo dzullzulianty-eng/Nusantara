@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "nusantara_hp.zip"
+      - ".ci-trigger"
       - "project.godot"
       - "export_presets.cfg"
       - "main.tscn"
@@ -34,7 +35,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -44,6 +45,7 @@ jobs:
           set -euo pipefail
           test -s nusantara_hp.zip
           unzip -oq nusantara_hp.zip -d .
+          rm -f .ci-trigger
           rm -f nusantara_hp.zip
           find . -type f \( -name '*.keystore' -o -name '*.jks' \) -delete
           test -f project.godot
@@ -51,13 +53,15 @@ jobs:
           echo "Files extracted: $(find . -type f | wc -l)"
 
       - name: Configure Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v6
         with:
           distribution: temurin
           java-version: '17'
 
       - name: Configure Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
+        with:
+          packages: ''
 
       - name: Install Android SDK packages
         shell: bash
@@ -124,7 +128,7 @@ jobs:
           fi
 
       - name: Upload installable APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: Nusantara-Android-APK
           path: build/nusantara.apk
