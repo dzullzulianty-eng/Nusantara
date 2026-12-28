@@ -3,6 +3,8 @@ name: Build Nusantara Android APK
 on:
   push:
     branches: [main]
+  create:
+    branches: [ci-build]
   workflow_dispatch:
 
 permissions:
