@@ -3,6 +3,22 @@ name: Build Nusantara Android APK
 on:
   push:
     branches: [main]
+    paths:
+      - "nusantara_hp.zip"
+      - "project.godot"
+      - "export_presets.cfg"
+      - "main.tscn"
+      - "**/*.gd"
+      - "**/*.tscn"
+      - "**/*.tres"
+      - "**/*.gdshader"
+      - "**/*.png"
+      - "**/*.wav"
+      - "**/*.glb"
+      - "**/*.import"
+      - "**/*.uid"
+      - "tools/**"
+      - "*.sh"
   workflow_dispatch:
 
 permissions:
@@ -28,10 +44,11 @@ jobs:
           set -euo pipefail
           test -s nusantara_hp.zip
           unzip -oq nusantara_hp.zip -d .
-          rm -f nusantara_hp.zip debug.keystore
-          echo "Files extracted: $(find . -type f | wc -l)"
+          rm -f nusantara_hp.zip
+          find . -type f \( -name '*.keystore' -o -name '*.jks' \) -delete
           test -f project.godot
           test -f main.tscn
+          echo "Files extracted: $(find . -type f | wc -l)"
 
       - name: Configure Java 17
         uses: actions/setup-java@v4
